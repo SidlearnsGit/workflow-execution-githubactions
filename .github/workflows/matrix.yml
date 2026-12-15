@@ -7,6 +7,12 @@ jobs:
           matrix:
             operating-system: [ubuntu-latest,windows-latest]
             nodejs-version: [16,12,24]
+            include:
+              operating-system: ubuntu-latest
+              nodejs-version: 18
+            exclude:
+              operating-system: windows-latest
+              nodejs-version: 12
         runs-on: ${{matrix.operating-system}}
         steps:
           - name: get code
