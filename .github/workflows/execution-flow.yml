@@ -84,4 +84,4 @@ jobs:
       - name: job failures
         run: | 
           echo "something went wrong with job"
-          echo "{{toJSON(github)}}"
+          echo "${{toJSON(github)}}"
