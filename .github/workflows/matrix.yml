@@ -15,6 +15,6 @@ jobs:
             with: 
               node-version: ${{matrix.nodejs-version}}
           - name: installing dependencies
-            run: npm Install
+            run: npm ci
           - name: project build
             run: npm run build
