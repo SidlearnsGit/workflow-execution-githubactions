@@ -3,6 +3,18 @@ on: workflow_call
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    inputs:
+      artifact-name:
+       description: this field is used for adding inputs
+       required: false
+       default: dist
+       type: string
     steps:
+      - name: downloading artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{inputs.artifact-name}}
+      - name: ls files
+        run: ls
       - name: Deploying of website code to hosting server
         run: echo "Deploying..."
