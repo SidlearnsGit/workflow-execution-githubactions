@@ -76,3 +76,11 @@ jobs:
         run: ls
       - name: Deploy
         run: echo "Deploying..."
+  report-error: 
+    needs: [lint,test]
+    runs-on: ubuntu-latest
+    steps:
+      - name: job failures
+        run: | 
+          echo "something went wrong with job"
+          echo "{{toJSON(github)}}"
