@@ -1,8 +1,5 @@
 name: matrix workflow
-on: 
-  push:
-    branches: 
-     - master 
+on: push 
 jobs:
     matrix-jobs:
         strategy:
