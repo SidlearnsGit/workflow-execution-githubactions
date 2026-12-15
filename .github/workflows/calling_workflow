@@ -1,0 +1,8 @@
+name: calling workflow
+on: workflow_call
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploying of website code to hosting server
+        run: echo "Deploying..."
