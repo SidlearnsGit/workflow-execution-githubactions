@@ -69,14 +69,7 @@ jobs:
           path: dist
   deploy:
     needs: build
-    runs-on: ubuntu-latest
-    steps:
-      - name: Get build artifacts
-        uses: actions/download-artifact@v4
-        with:
-          name: dist-files
-      - name: calling the another workflow
-        uses: ./.github/workflows/calling_workflow.yml
+    uses: ./.github/workflows/calling_workflow.yml
   report-error: 
     runs-on: ubuntu-latest
     needs: [lint,test]
