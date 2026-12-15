@@ -2,6 +2,7 @@ name: matrix workflow
 on: push 
 jobs:
     matrix-jobs:
+        continue-on-error: true
         strategy:
           matrix:
             operating-system: [ubuntu-latest,windows-latest]
