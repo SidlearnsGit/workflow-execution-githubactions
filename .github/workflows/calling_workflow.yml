@@ -1,14 +1,16 @@
 name: calling workflow
-on: workflow_call
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
+on: 
+ workflow_call:
     inputs:
       artifact-name:
        description: this field is used for adding inputs
        required: false
-       default: dist
+       default: dist-files
        type: string
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    
     steps:
       - name: downloading artifacts
         uses: actions/download-artifact@v4
