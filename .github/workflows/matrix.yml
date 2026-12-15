@@ -4,11 +4,11 @@ on:
     branches: 
      - master 
 jobs:
-    strategy:
-      matrix:
-        operating-system: [ubuntu-latest,windows-latest]
-        nodejs-version: [20,22,24]
     matrix jobs:
+        strategy:
+          matrix:
+            operating-system: [ubuntu-latest,windows-latest]
+            nodejs-version: [20,22,24]
         runs-on: ${{matrix.operating-system}}
         steps:
           - name: get code
