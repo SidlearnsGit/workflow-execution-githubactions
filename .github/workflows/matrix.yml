@@ -1,0 +1,23 @@
+name: matrix workflow
+on: 
+  push:
+    branches: 
+     - master 
+jobs:
+    strategy:
+      matrix:
+        operating-system: [ubuntu-latest,windows-latest]
+        nodejs-version: [20,22,24]
+    matrix jobs:
+        runs-on: ${{matrix.operating-system}}
+        steps:
+          - name: get code
+            uses: actions/checkout@v7
+          - name: installing nodeJS
+            uses: actions/setup-node@v7
+            with: 
+              node-version: ${{matrix.nodejs-version}}
+          - name: installing dependencies
+            run: npm Install
+          - name: project build
+            run: npm run build
